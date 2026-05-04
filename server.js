@@ -10,10 +10,13 @@ const Message = require("./models/message-model");
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use("/api/auth", authRoutes);
 
 
 const server = createServer(app);
+app.get("/", (req,res)=>{
+  res.send("Backend Running Successfully");
+});
+app.use("/api/auth", authRoutes);
 
 const io = new Server(server, {
   cors: {
@@ -66,6 +69,6 @@ io.on("connection", (socket) => {
 const PORT=process.env.PORT|| 5000;
 ConnectDB().then(() => {
   server.listen(PORT, () => {
-    console.log('Server running on port 5000');
+    console.log(`Server running on port ${PORT}`);
   });
 });

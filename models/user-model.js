@@ -21,17 +21,19 @@ const UserSchema = new mongoose.Schema({
         unique: true,
         lowercase: true,
     },
-    profile: {
-        avatar: {
-            type: String,
-            default: "",
-        },
-        bio: {
-            type: String,
-            default: "",
-        }
+    profileImage: {
+        type: String,
+        default: ""
     },
-    
+    phone: {
+        type: String,
+        default: ""
+    },
+    bio: {
+        type: String,
+        default: ""
+    },
+
     lastLogin: {
         type: Date,
     }
@@ -41,9 +43,9 @@ const UserSchema = new mongoose.Schema({
 })
 
 UserSchema.pre("save", async function () {
-  if (!this.isModified("password")) return;
+    if (!this.isModified("password")) return;
 
-  this.password = await bcrypt.hash(this.password, 10);
+    this.password = await bcrypt.hash(this.password, 10);
 });
 
 UserSchema.methods.generateAuthToken = async function () {
